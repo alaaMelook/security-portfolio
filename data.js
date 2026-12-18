@@ -104,6 +104,19 @@ window.PORTFOLIO = {
     },
     {
       kind: "lab",
+      name: "EternalBlue (MS17-010)",
+      source: "Machines",
+      difficulty: "",
+      status: "Solved",
+      date: "2026",
+      summary: "Running MS17-010 end to end in my own VMware lab: arp-scan and nmap find an open 445 on a Windows 7 SP1 x64 box, the EternalBlue Metasploit module opens a Meterpreter session as SYSTEM with no credentials, and the work after it is reading meterpreter's help as a map of what the session can do, from hashdump and migrate to screenshot and screenshare.",
+      tags: ["EternalBlue", "MS17-010", "SMB", "arp-scan", "Nmap", "Metasploit", "Meterpreter"],
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/eternalblue-ms17-010-from-an-open-smb-port-to-a-meterpreter-session-1ee9026147ed" }
+      ]
+    },
+    {
+      kind: "lab",
       name: "PacketDetective",
       source: "CyberDefenders",
       difficulty: "Easy",
