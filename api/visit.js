@@ -1,5 +1,6 @@
 // api/visit.js  —  Vercel serverless function (Node, no dependencies)
-// Sends one Telegram message the first time a real visitor opens the portfolio each day.
+// Sends one Telegram message the first time a real visitor opens the portfolio each day,
+// then hands the page a signed session so /api/activity can report what that visitor did.
 // The bot token is read from the Vercel environment variable TELEGRAM_BOT_TOKEN.
 // Nothing here ever breaks the page: every failure is swallowed and the response is empty.
 
@@ -56,7 +57,16 @@ module.exports = async function handler(req, res) {
     });
 
     const sent = await sendTelegram(token, process.env.TELEGRAM_CHAT_ID || DEFAULT_CHAT_ID, text);
-    if (sent) counter.count += 1;
+
+    if (sent && sent.message_id) {
+      counter.count += 1;
+      const sid = signSession({ mid: sent.message_id, day: day, t: Date.now() });
+      if (sid) {
+        setDayCookie(res, day);
+        res.status(200).json({ ok: true, sid: sid, mid: sent.message_id });
+        return;
+      }
+    }
 
     return quiet(res, day);
   } catch (err) {
@@ -65,14 +75,31 @@ module.exports = async function handler(req, res) {
   }
 };
 
+function setDayCookie(res, day) {
+  if (!day) return;
+  res.setHeader(
+    "Set-Cookie",
+    "pv_day=" + day + "; Path=/; Max-Age=86400; SameSite=Lax; Secure; HttpOnly"
+  );
+}
+
 function quiet(res, day) {
-  if (day) {
-    res.setHeader(
-      "Set-Cookie",
-      "pv_day=" + day + "; Path=/; Max-Age=86400; SameSite=Lax; Secure; HttpOnly"
-    );
-  }
+  setDayCookie(res, day);
   res.status(204).end();
+}
+
+// A session token for the activity endpoint: base64url payload + HMAC.
+// The key is the bot token itself (never in the repo), so a visitor cannot forge one.
+function sessionKey() {
+  return String(process.env.TRACK_SECRET || process.env.TELEGRAM_BOT_TOKEN || "");
+}
+
+function signSession(obj) {
+  const key = sessionKey();
+  if (!key) return "";
+  const payload = Buffer.from(JSON.stringify(obj)).toString("base64url");
+  const mac = crypto.createHmac("sha256", key).update(payload).digest("base64url");
+  return payload + "." + mac;
 }
 
 function isPrefetch(h) {
@@ -97,7 +124,7 @@ function readBody(req) {
     };
     req.on("data", function (chunk) {
       raw += chunk;
-      if (raw.length > 10000) { finish(); req.destroy(); }
+      if (raw.length > 20000) { finish(); req.destroy(); }
     });
     req.on("end", finish);
     req.on("error", finish);
@@ -156,7 +183,7 @@ function deviceOf(ua) {
     : /Firefox\//.test(ua) ? "Firefox"
     : /Chrome\//.test(ua) ? "Chrome"
     : /Safari\//.test(ua) ? "Safari" : "";
-  return [os, br].filter(Boolean).join(" ");
+  return [br, os].filter(Boolean).join(" on ");
 }
 
 function countryOf(h) {
@@ -164,7 +191,7 @@ function countryOf(h) {
   let city = "";
   try { city = decodeURIComponent(String(h["x-vercel-ip-city"] || "")); } catch (e) { city = ""; }
   if (city === "undefined") city = "";
-  return [code, city].filter(Boolean).join(" - ");
+  return [city, code].filter(Boolean).join(", ");
 }
 
 function cairoDay() {
@@ -205,9 +232,11 @@ async function sendTelegram(token, chatId, text) {
       body: JSON.stringify({ chat_id: chatId, text: text, disable_web_page_preview: true }),
       signal: controller.signal
     });
-    return r.ok;
+    if (!r.ok) return null;
+    const data = await r.json().catch(function () { return null; });
+    return data && data.ok ? data.result : null;
   } catch (e) {
-    return false;
+    return null;
   } finally {
     clearTimeout(timer);
   }

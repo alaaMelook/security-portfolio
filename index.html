@@ -317,20 +317,197 @@
 })();
 </script>
 <script>
-/* Visit ping: one Telegram message per visitor per day. Fails silently; the page never depends on it. */
+/* Visitor tracking.
+   First: one arrival message per visitor per day (unchanged behaviour).
+   Then: one activity message per visit, updated as they browse, with what they opened.
+   Everything here fails silently; the page never depends on it. */
 (function () {
+  "use strict";
   try {
     if (!window.fetch || location.protocol !== "https:") return;
-    var d = new Date();
-    var day = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
-    try { if (localStorage.getItem("pv_day") === day) return; } catch (e) {}
+
+    var today = (function () {
+      var d = new Date();
+      return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    })();
+
+    try { if (localStorage.getItem("pv_day") === today) return; } catch (e) {}
+
+    var st = {
+      sid: "", mid: 0, start: Date.now(),
+      scroll: 0, sections: [], filters: [], search: "", results: "",
+      entries: [], links: [], dirty: false, sends: 0
+    };
+
+    function push(list, value, max) {
+      var v = String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, 90);
+      if (!v || list.indexOf(v) !== -1 || list.length >= (max || 10)) return;
+      list.push(v);
+      st.dirty = true;
+    }
+
+    function scrollPct() {
+      var doc = document.documentElement;
+      var h = Math.max(doc.scrollHeight, document.body ? document.body.scrollHeight : 0);
+      var seen = (window.pageYOffset || doc.scrollTop || 0) + window.innerHeight;
+      return h > 0 ? Math.min(100, Math.round((seen / h) * 100)) : 100;
+    }
+
+    function bumpScroll() {
+      var p = scrollPct();
+      if (p > st.scroll) { st.scroll = p; st.dirty = true; }
+    }
+
+    function snapshot() {
+      return {
+        sid: st.sid,
+        mid: st.mid || undefined,
+        act: {
+          seconds: Math.round((Date.now() - st.start) / 1000),
+          scroll: st.scroll,
+          sections: st.sections,
+          filters: st.filters,
+          search: st.search,
+          results: st.results,
+          entries: st.entries,
+          links: st.links,
+          path: location.pathname
+        }
+      };
+    }
+
+    function send(beaconOnly) {
+      if (!st.sid || !st.dirty || st.sends >= 40) return;
+      var body = JSON.stringify(snapshot());
+      st.dirty = false;
+      st.sends += 1;
+
+      if (beaconOnly && st.mid && navigator.sendBeacon) {
+        try {
+          if (navigator.sendBeacon("/api/activity", new Blob([body], { type: "application/json" }))) return;
+        } catch (e) {}
+      }
+
+      try {
+        fetch("/api/activity", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: body,
+          keepalive: true
+        }).then(function (r) {
+          return r && r.ok ? r.json() : null;
+        }).then(function (d) {
+          if (d && d.mid) st.mid = d.mid;
+          else st.dirty = true;
+        }).catch(function () { st.dirty = true; });
+      } catch (e) { st.dirty = true; }
+    }
+
+    function readCount() {
+      var el = document.getElementById("count");
+      if (!el) return;
+      var v = String(el.textContent || "").replace(/\s+/g, " ").trim();
+      if (v && v !== st.results) { st.results = v; st.dirty = true; }
+    }
+
+    function start() {
+      // Sections seen.
+      var names = {
+        "hero-title": "Intro",
+        "labs-heading": "Machines and rooms",
+        "reports-heading": "Reports and engagements"
+      };
+      if (window.IntersectionObserver) {
+        var io = new IntersectionObserver(function (items) {
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].isIntersecting) push(st.sections, names[items[i].target.id], 6);
+          }
+        }, { threshold: 0.35 });
+        Object.keys(names).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // Scroll depth.
+      window.addEventListener("scroll", function () {
+        if (st.scroll < 100) bumpScroll();
+      }, { passive: true });
+
+      // Clicks: filters, entries, links.
+      document.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+
+        var pill = t.closest(".pill");
+        if (pill) {
+          var box = pill.parentNode;
+          var group = box && box.id === "status-filters" ? "Status" : "Source";
+          push(st.filters, group + ": " + (pill.getAttribute("data-value") || ""), 10);
+          setTimeout(readCount, 80);
+          return;
+        }
+
+        if (t.closest("#reset")) {
+          push(st.filters, "cleared the filters", 10);
+          setTimeout(readCount, 80);
+          return;
+        }
+
+        var cardLink = t.closest("a.card-link");
+        if (cardLink) {
+          var card = cardLink.closest(".card");
+          var title = card && card.querySelector(".card-title");
+          var name = title ? title.textContent : "";
+          var label = cardLink.textContent || "";
+          push(st.entries, String(name).trim() + " [" + String(label).replace(/\s+/g, " ").trim() + "]", 10);
+          return;
+        }
+
+        var a = t.closest("a[href]");
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        var txt = String(a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
+        if (href.indexOf("mailto:") === 0) push(st.links, "email" + (txt ? " (" + txt + ")" : ""), 10);
+        else if (href.charAt(0) === "#") push(st.links, "jumped to " + (txt || href.slice(1)), 10);
+        else if (/^https?:/i.test(href)) push(st.links, txt || href, 10);
+      }, true);
+
+      // Search box.
+      var q = document.getElementById("q");
+      if (q) {
+        var timer = 0;
+        q.addEventListener("input", function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            var v = String(q.value || "").replace(/\s+/g, " ").trim().slice(0, 60);
+            if (v !== st.search) { st.search = v; st.dirty = true; }
+            readCount();
+          }, 1200);
+        });
+      }
+
+      setTimeout(function () { bumpScroll(); send(false); }, 12000);
+      setInterval(function () { bumpScroll(); if (st.dirty) send(false); }, 25000);
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") { bumpScroll(); send(true); }
+      });
+      window.addEventListener("pagehide", function () { bumpScroll(); send(true); });
+    }
+
+    // The arrival ping. Its answer carries the signed session for the activity reports.
     fetch("/api/visit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ path: location.pathname, referrer: document.referrer }),
       keepalive: true
     }).then(function (r) {
-      if (r && r.ok) { try { localStorage.setItem("pv_day", day); } catch (e) {} }
+      if (!r || !r.ok) return null;
+      try { localStorage.setItem("pv_day", today); } catch (e) {}
+      return r.json();
+    }).then(function (d) {
+      if (d && d.sid) { st.sid = d.sid; start(); }
     }).catch(function () {});
   } catch (e) {}
 })();
