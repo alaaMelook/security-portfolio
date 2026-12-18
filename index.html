@@ -229,11 +229,16 @@
     var solved = entry.status === "Solved" || entry.status === "Completed";
     var statusClass = solved ? "status status--solved" : "status status--progress";
     var tags = (entry.tags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
-    var link = entry.link
-      ? '<a class="card-link" href="' + esc(entry.link) + '" target="_blank" rel="noopener noreferrer">' +
-        esc(entry.linkLabel || "Open") +
-        '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M9 3H4.5M9 3v4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        "</a>"
+    var items = (entry.links && entry.links.length)
+      ? entry.links
+      : (entry.link ? [{ label: entry.linkLabel || "Open", url: entry.link }] : []);
+    var link = items.length
+      ? '<div class="card-links">' + items.map(function (item, i) {
+          return '<a class="card-link' + (i ? " card-link--sub" : "") + '" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(item.label) +
+            '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M9 3H4.5M9 3v4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            "</a>";
+        }).join("") + "</div>"
       : "";
     var meta = [entry.difficulty, entry.meta, entry.date].filter(Boolean).map(esc)
       .join('<span class="sep" aria-hidden="true">&middot;</span>');
@@ -309,6 +314,25 @@
 
   totals();
   render();
+})();
+</script>
+<script>
+/* Visit ping: one Telegram message per visitor per day. Fails silently; the page never depends on it. */
+(function () {
+  try {
+    if (!window.fetch || location.protocol !== "https:") return;
+    var d = new Date();
+    var day = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    try { if (localStorage.getItem("pv_day") === day) return; } catch (e) {}
+    fetch("/api/visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: location.pathname, referrer: document.referrer }),
+      keepalive: true
+    }).then(function (r) {
+      if (r && r.ok) { try { localStorage.setItem("pv_day", day); } catch (e) {} }
+    }).catch(function () {});
+  } catch (e) {}
 })();
 </script>
 </body>
