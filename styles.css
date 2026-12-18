@@ -1,14 +1,14 @@
 /* Alaa Hassan Melouk - security portfolio
    Fonts are bundled in fonts/, nothing loads from a CDN. */
 
-@font-face{font-family:Inter;src:url("fonts/in400.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url("fonts/in500.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url("fonts/in600.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url("fonts/in700.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url("fonts/in800.woff") format("woff");font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url("fonts/in800i.woff") format("woff");font-weight:800;font-style:italic;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url("fonts/jb400.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url("fonts/jb500.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url("in400.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url("in500.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url("in600.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url("in700.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url("in800.woff") format("woff");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url("in800i.woff") format("woff");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("jb400.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("jb500.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
 
 :root{
   --bg:#FCF7E9;
