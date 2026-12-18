@@ -1,0 +1,139 @@
+/*
+ * Portfolio data.
+ *
+ * Everything on the page comes from this file. To add an entry, copy one block below,
+ * change the values and paste it where it belongs. The page shows each section in the
+ * order the entries appear here, so put the newest first.
+ *
+ * Shape of one entry:
+ *
+ *   {
+ *     kind:       "lab",                          // "lab" for machines and rooms, "report" for reports and engagements
+ *     name:       "Kioptrix: Level 1",            // the machine, room or engagement name
+ *     source:     "VulnHub",                      // TryHackMe, VulnHub, HackTheBox, CyberDefenders, Internship project, ...
+ *     difficulty: "Easy",                         // labs only: Easy, Medium, Hard, or "" to leave it out
+ *     meta:       "Team of three",                // reports only: anything that should sit next to the date
+ *     status:     "Solved",                       // "Solved" or "In Progress" for a lab, "Completed" or "In Progress" for a report
+ *     date:       "2025",                         // "2025", "Aug - Oct 2026", anything readable
+ *     summary:    "One or two sentences.",        // what the work actually involved
+ *     tags:       ["Nmap", "Burp Suite"],         // tools and techniques, shown as chips
+ *     severity:   [{level: "Critical", count: 1}],// reports only: the findings breakdown
+ *     link:       "https://...",                  // optional: writeup, report or room page
+ *     linkLabel:  "Writeup"                       // optional: text for that link
+ *   }
+ *
+ * Trailing commas are fine, but keep it plain JavaScript: no comments inside an entry.
+ */
+window.PORTFOLIO = {
+  owner: {
+    name: "Alaa Hassan Melouk",
+    github: "https://github.com/alaaMelook",
+    linkedin: "https://www.linkedin.com/in/alaa-melouk",
+    email: "alaamelook101@gmail.com"
+  },
+
+  entries: [
+    /* ---------------- machines and rooms ---------------- */
+    {
+      kind: "lab",
+      name: "Passive Reconnaissance",
+      source: "TryHackMe",
+      difficulty: "Easy",
+      status: "Solved",
+      date: "2026",
+      summary: "Domain and DNS intelligence without touching the target: whois, nslookup and dig, subdomain discovery through DNSDumpster and certificate transparency logs, and exposed-service lookups on Shodan. This is the room I walk students through in the reconnaissance session I teach.",
+      tags: ["whois", "dig", "nslookup", "DNSDumpster", "crt.sh", "Shodan"],
+      link: "https://tryhackme.com/r/room/passiverecon",
+      linkLabel: "Room"
+    },
+    {
+      kind: "lab",
+      name: "Active Reconnaissance",
+      source: "TryHackMe",
+      difficulty: "Easy",
+      status: "Solved",
+      date: "2026",
+      summary: "Direct interaction with the target: ping and traceroute for reachability and path, telnet for service probing, and browser developer tools for reading a web application before touching it.",
+      tags: ["ping", "traceroute", "telnet", "DevTools", "service probing"],
+      link: "https://tryhackme.com/r/room/activerecon",
+      linkLabel: "Room"
+    },
+    {
+      kind: "lab",
+      name: "Kioptrix: Level 1",
+      source: "VulnHub",
+      difficulty: "Easy",
+      status: "Solved",
+      date: "2025",
+      summary: "Team capstone for DEPI against one boot2root box: arp-scan discovery, Nmap service and OS enumeration, Samba and mod_ssl exploits to shells, then a hardening pass with UFW, SSH restrictions and a verification rescan.",
+      tags: ["Nmap", "arp-scan", "Searchsploit", "Samba", "mod_ssl", "Lynis", "UFW", "Linux"],
+      link: "https://github.com/alaaMelook/Vulnerability-Assessment-and-Remediation-Plan",
+      linkLabel: "Report and slides"
+    },
+    {
+      kind: "lab",
+      name: "PacketDetective",
+      source: "CyberDefenders",
+      difficulty: "Easy",
+      status: "Solved",
+      date: "2025",
+      summary: "PCAP analysis in Wireshark to pull out indicators of compromise and rebuild the attacker's authentication and remote execution activity from the traffic alone.",
+      tags: ["Wireshark", "PCAP", "IOC extraction", "MITRE ATT&CK"],
+      link: "https://cyberdefenders.org/blueteam-ctf-challenges/packetdetective/",
+      linkLabel: "Lab"
+    },
+    {
+      kind: "lab",
+      name: "Tomcat Takeover",
+      source: "CyberDefenders",
+      difficulty: "Easy",
+      status: "Solved",
+      date: "2025",
+      summary: "Wireshark custom columns, filters and statistics used to spot suspicious web server administration access and the compromise that followed it.",
+      tags: ["Wireshark", "NetworkMiner", "HTTP analysis", "statistics"],
+      link: "https://cyberdefenders.org/blueteam-ctf-challenges/tomcat-takeover/",
+      linkLabel: "Lab"
+    },
+    {
+      kind: "lab",
+      name: "Web Investigation",
+      source: "CyberDefenders",
+      difficulty: "Easy",
+      status: "Solved",
+      date: "2025",
+      summary: "Investigating a web server compromise in the traffic: the SQL injection that opened it, the credentials the attacker used, and the payload that was uploaded.",
+      tags: ["Wireshark", "NetworkMiner", "SQL injection", "malware upload"],
+      link: "https://cyberdefenders.org/blueteam-ctf-challenges/web-investigation/",
+      linkLabel: "Lab"
+    },
+    {
+      kind: "lab",
+      name: "WebStrike",
+      source: "CyberDefenders",
+      difficulty: "Easy",
+      status: "Solved",
+      date: "2025",
+      summary: "Following a web server compromise through the capture: web shell deployment, reverse shell traffic and the exfiltration that closed it out.",
+      tags: ["Wireshark", "web shell", "reverse shell", "exfiltration"],
+      link: "https://cyberdefenders.org/blueteam-ctf-challenges/webstrike/",
+      linkLabel: "Lab"
+    },
+
+    /* ---------------- reports and engagements ---------------- */
+    {
+      kind: "report",
+      name: "NileCare Web Application Penetration Test",
+      source: "Internship project",
+      meta: "Team of three",
+      status: "Completed",
+      date: "Aug - Oct 2026",
+      summary: "Manual penetration test of the NileCare healthcare web application, the final project of my penetration testing internship at Tips Hindawi (Edrak for AI). Authentication, authorization, session management, input validation and file handling, tested by hand with Burp Suite, then written up with a remediation for every finding.",
+      tags: ["Burp Suite", "IDOR", "CSRF", "stored XSS", "session management", "price tampering", "file upload", "remediation"],
+      severity: [
+        { level: "Critical", count: 1 },
+        { level: "High", count: 8 },
+        { level: "Medium", count: 2 }
+      ]
+    }
+  ]
+};

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alaa Hassan Melouk - Security Labs and Reports</title>
+<meta name="description" content="Machines, rooms, blue-team labs and penetration testing reports by Alaa Hassan Melouk: network security, web application testing and incident response practice.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alaa Hassan Melouk - Security Labs and Reports">
+<meta property="og:description" content="Machines, rooms, blue-team labs and penetration testing reports: network security, web application testing and incident response practice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1117'/%3E%3Cpath d='M9 11l5 5-5 5M17 21h6' fill='none' stroke='%23ECEEF2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#labs">Skip to the list</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top"><span class="prompt" aria-hidden="true">&gt;</span>Alaa Hassan Melouk<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#section-labs">Labs</a>
+      <a href="#section-reports">Reports</a>
+      <a href="mailto:alaamelook101@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Security portfolio</p>
+      <h1 class="display" id="hero-title">Alaa Hassan<br><em>Melouk</em></h1>
+      <p class="lede">
+        Penetration testing, network security and defensive security. This is the running list of machines,
+        rooms, blue-team labs and reports I have worked through, solved or still working on, with the
+        techniques each one actually used.
+      </p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#section-labs">Browse the list
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#section-reports">See the report</a>
+      </div>
+    </div>
+
+    <aside class="hero-aside" aria-label="Profiles and contact">
+      <div class="aside-card">
+        <p class="aside-head"><span>Elsewhere</span><span class="aside-mark" aria-hidden="true">&#8599;</span></p>
+        <ul class="aside-links">
+          <li><a href="https://github.com/alaaMelook">GitHub<span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="https://www.linkedin.com/in/alaa-melouk">LinkedIn<span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="mailto:alaamelook101@gmail.com">alaamelook101@gmail.com<span aria-hidden="true">&#8599;</span></a></li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="stats wrap" aria-label="Totals">
+    <div class="stat">
+      <span class="stat-num" id="stat-labs">0</span>
+      <span class="stat-label">Machines and rooms</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-reports">0</span>
+      <span class="stat-label">Reports and engagements</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-progress">0</span>
+      <span class="stat-label">In progress</span>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="controls" aria-label="Filter and search">
+      <div class="filter-row">
+        <div class="filter-block">
+          <span class="filter-label" id="source-label">Source</span>
+          <div class="pill-group" id="source-filters" role="group" aria-labelledby="source-label"></div>
+        </div>
+        <div class="filter-block">
+          <span class="filter-label" id="status-label">Status</span>
+          <div class="pill-group" id="status-filters" role="group" aria-labelledby="status-label"></div>
+        </div>
+      </div>
+      <div class="search">
+        <label class="visually-hidden" for="q">Search entries</label>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search a lab, a report or a tool" autocomplete="off" spellcheck="false">
+      </div>
+    </section>
+
+    <p class="result-count" id="count" aria-live="polite"></p>
+
+    <section class="collection" id="section-labs" aria-labelledby="labs-heading">
+      <div class="section-head">
+        <h2 id="labs-heading">Machines and rooms</h2>
+        <span class="section-count" id="labs-count">0</span>
+      </div>
+      <p class="section-note">Boot2root boxes, TryHackMe rooms and blue-team lab challenges.</p>
+      <div class="grid" id="grid-labs"></div>
+    </section>
+
+    <section class="collection" id="section-reports" aria-labelledby="reports-heading">
+      <div class="section-head">
+        <h2 id="reports-heading">Reports and engagements</h2>
+        <span class="section-count" id="reports-count">0</span>
+      </div>
+      <p class="section-note">Full tests carried out and written up, with the findings they produced.</p>
+      <div class="grid grid--reports" id="grid-reports"></div>
+    </section>
+
+    <noscript>
+      <p class="empty">This list is built in the browser. Turn JavaScript on to see it.</p>
+    </noscript>
+
+    <p class="empty" id="empty" hidden>
+      Nothing matches that. <button type="button" class="link-button" id="reset">Clear the filters</button>
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-name">Alaa Hassan Melouk &middot; <a href="https://github.com/alaaMelook">github.com/alaaMelook</a></p>
+    <p class="footer-note">Last updated December 2026</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var data = window.PORTFOLIO || { entries: [] };
+  var entries = Array.isArray(data.entries) ? data.entries : [];
+  var state = { source: "All", status: "All", q: "" };
+
+  var STATUS_ORDER = ["Solved", "Completed", "In Progress"];
+  var KINDS = [
+    { kind: "lab", grid: "grid-labs", section: "section-labs", count: "labs-count" },
+    { kind: "report", grid: "grid-reports", section: "section-reports", count: "reports-count" }
+  ];
+
+  var countEl = document.getElementById("count");
+  var emptyEl = document.getElementById("empty");
+  var sourceBox = document.getElementById("source-filters");
+  var statusBox = document.getElementById("status-filters");
+  var searchEl = document.getElementById("q");
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function unique(list) {
+    var seen = [];
+    list.forEach(function (value) {
+      if (value && seen.indexOf(value) === -1) seen.push(value);
+    });
+    return seen;
+  }
+
+  function statuses() {
+    var present = unique(entries.map(function (e) { return e.status; }));
+    return STATUS_ORDER.filter(function (s) { return present.indexOf(s) !== -1; })
+      .concat(present.filter(function (s) { return STATUS_ORDER.indexOf(s) === -1; }));
+  }
+
+  function makePills(box, values, key, labels) {
+    box.innerHTML = "";
+    ["All"].concat(values).forEach(function (value) {
+      var total = value === "All"
+        ? entries.length
+        : entries.filter(function (e) { return e[key] === value; }).length;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pill";
+      btn.dataset.value = value;
+      btn.setAttribute("aria-pressed", String(state[key] === value));
+      btn.setAttribute("aria-label", value + ", " + total + (total === 1 ? " entry" : " entries"));
+      btn.innerHTML = "<span>" + esc(labels && labels[value] ? labels[value] : value) + "</span>" +
+        '<span class="pill-count" aria-hidden="true">' + total + "</span>";
+      btn.addEventListener("click", function () {
+        state[key] = value;
+        Array.prototype.forEach.call(box.children, function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.value === value));
+        });
+        render();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function matches(entry) {
+    if (state.source !== "All" && entry.source !== state.source) return false;
+    if (state.status !== "All" && entry.status !== state.status) return false;
+    if (!state.q) return true;
+    var haystack = [
+      entry.name, entry.source, entry.kind, entry.difficulty, entry.meta, entry.status,
+      entry.summary, entry.date, (entry.tags || []).join(" ")
+    ].join(" ").toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(function (word) {
+      return haystack.indexOf(word) !== -1;
+    });
+  }
+
+  function severity(entry) {
+    if (!entry.severity || !entry.severity.length) return "";
+    return '<ul class="severity" aria-label="Findings by severity">' +
+      entry.severity.map(function (s) {
+        var level = String(s.level).toLowerCase();
+        return '<li class="sev sev--' + esc(level) + '">' +
+          '<span class="sev-num">' + esc(s.count) + "</span>" + esc(s.level) + "</li>";
+      }).join("") + "</ul>";
+  }
+
+  function reportSide(entry) {
+    var sev = severity(entry);
+    if (!sev) return "";
+    return '<div class="report-side">' +
+      '<p class="side-label">Findings</p>' + sev +
+      "</div>";
+  }
+
+  function card(entry) {
+    var isReport = entry.kind === "report";
+    var solved = entry.status === "Solved" || entry.status === "Completed";
+    var statusClass = solved ? "status status--solved" : "status status--progress";
+    var tags = (entry.tags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    var link = entry.link
+      ? '<a class="card-link" href="' + esc(entry.link) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(entry.linkLabel || "Open") +
+        '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M9 3H4.5M9 3v4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        "</a>"
+      : "";
+    var meta = [entry.difficulty, entry.meta, entry.date].filter(Boolean).map(esc)
+      .join('<span class="sep" aria-hidden="true">&middot;</span>');
+
+    var top = '<div class="card-top">' +
+      '<span class="source">' + esc(entry.source) + "</span>" +
+      '<span class="' + statusClass + '"><span class="status-dot" aria-hidden="true"></span>' + esc(entry.status) + "</span>" +
+      "</div>";
+
+    var main = '<div class="card-main">' +
+      '<h3 class="card-title">' + esc(entry.name) + "</h3>" +
+      (meta ? '<p class="card-meta">' + meta + "</p>" : "") +
+      '<p class="card-summary">' + esc(entry.summary) + "</p>" +
+      (tags ? '<ul class="tags">' + tags + "</ul>" : "") +
+      link +
+      "</div>";
+
+    if (isReport) {
+      return '<article class="card card--report">' + top +
+        '<div class="report-body">' + main + reportSide(entry) + "</div>" +
+        "</article>";
+    }
+
+    return '<article class="card">' + top + main + "</article>";
+  }
+
+  function render() {
+    var shown = entries.filter(matches);
+    var anyShown = false;
+
+    KINDS.forEach(function (group) {
+      var list = shown.filter(function (e) { return (e.kind || "lab") === group.kind; });
+      var grid = document.getElementById(group.grid);
+      var section = document.getElementById(group.section);
+      grid.innerHTML = list.map(card).join("");
+      document.getElementById(group.count).textContent = list.length;
+      section.hidden = list.length === 0;
+      if (list.length) anyShown = true;
+    });
+
+    emptyEl.hidden = anyShown;
+    countEl.textContent = "Showing " + shown.length + " of " + entries.length;
+  }
+
+  function totals() {
+    var labs = entries.filter(function (e) { return (e.kind || "lab") === "lab"; }).length;
+    var reports = entries.filter(function (e) { return e.kind === "report"; }).length;
+    var open = entries.filter(function (e) { return e.status === "In Progress"; }).length;
+    document.getElementById("stat-labs").textContent = labs;
+    document.getElementById("stat-reports").textContent = reports;
+    document.getElementById("stat-progress").textContent = open;
+  }
+
+  function buildPills() {
+    makePills(sourceBox, unique(entries.map(function (e) { return e.source; })), "source");
+    makePills(statusBox, statuses(), "status");
+  }
+
+  buildPills();
+
+  searchEl.addEventListener("input", function () {
+    state.q = searchEl.value.trim();
+    render();
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    state = { source: "All", status: "All", q: "" };
+    searchEl.value = "";
+    buildPills();
+    render();
+    searchEl.focus();
+  });
+
+  totals();
+  render();
+})();
+</script>
+</body>
+</html>
