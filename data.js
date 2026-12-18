@@ -55,10 +55,11 @@ window.PORTFOLIO = {
       difficulty: "Easy",
       status: "Solved",
       date: "2026",
-      summary: "Direct interaction with the target: ping and traceroute for reachability and path, telnet for service probing, and browser developer tools for reading a web application before touching it.",
-      tags: ["ping", "traceroute", "telnet", "DevTools", "service probing"],
-      link: "https://tryhackme.com/r/room/activerecon",
-      linkLabel: "Room"
+      summary: "Direct interaction with the target: ping and traceroute for reachability and path, telnet and netcat for banner grabbing and service probing, and browser developer tools for reading a web application before touching it.",
+      tags: ["ping", "traceroute", "telnet", "netcat", "DevTools", "service probing"],
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/tryhackme-active-reconnaissance-walkthrough-a8bd1ec3ef7d" }
+      ]
     },
     {
       kind: "lab",
