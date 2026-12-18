@@ -63,6 +63,19 @@ window.PORTFOLIO = {
     },
     {
       kind: "lab",
+      name: "Wazuh",
+      source: "TryHackMe",
+      difficulty: "Medium",
+      status: "Solved",
+      date: "2026",
+      summary: "Deploying a Wazuh SIEM and reading it the way a SOC analyst meets it: the manager and agent model, agents and their status, vulnerability detection against a CVE database, security events scored by rules, Sysmon on Windows and auditd on Linux for command visibility, then the API and report generation.",
+      tags: ["Wazuh", "SIEM", "vulnerability detection", "rules", "Sysmon", "auditd", "API", "reporting"],
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/tryhackme-wazuh-walkthrough-82304f54be57" }
+      ]
+    },
+    {
+      kind: "lab",
       name: "Kioptrix: Level 1",
       source: "Machines",
       difficulty: "Easy",
