@@ -13,6 +13,7 @@ const BOT_RE = /bot|crawl|spider|slurp|scrap|preview|facebookexternalhit|embedly
 // Best-effort memory for this instance only. The cookie below is the real day guard.
 const seen = new Map();
 const counter = { day: "", count: 0 };
+let lastDebugSend = 0;
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -20,6 +21,11 @@ module.exports = async function handler(req, res) {
 
   // A plain GET in a browser is a self-test, not a visit.
   if (req.method !== "POST") {
+    const q = query(req.url);
+    if (q.debug === "1") {
+      res.status(200).json(await debugInfo(q.send === "1"));
+      return;
+    }
     res.status(200).json({ ok: true, configured: Boolean(process.env.TELEGRAM_BOT_TOKEN) });
     return;
   }
@@ -64,6 +70,77 @@ module.exports = async function handler(req, res) {
     return quiet(res, day);
   }
 };
+
+// ---- diagnostics (GET /api/visit?debug=1 and ?debug=1&send=1) ----
+// Never returns the token. Safe to leave in place; remove later if preferred.
+function query(url) {
+  try {
+    const u = new URL(String(url || "/"), "http://localhost");
+    const out = {};
+    u.searchParams.forEach(function (v, k) { out[k] = v; });
+    return out;
+  } catch (e) {
+    return {};
+  }
+}
+
+async function tgRaw(method, token, payload) {
+  const controller = new AbortController();
+  const timer = setTimeout(function () { controller.abort(); }, 8000);
+  try {
+    const opts = { method: payload ? "POST" : "GET", signal: controller.signal };
+    if (payload) {
+      opts.headers = { "Content-Type": "application/json" };
+      opts.body = JSON.stringify(payload);
+    }
+    const r = await fetch("https://api.telegram.org/bot" + token + "/" + method, opts);
+    const text = await r.text();
+    const clean = String(text).split(token).join("[token]");
+    try { return { http_status: r.status, answer: JSON.parse(clean) }; }
+    catch (e) { return { http_status: r.status, answer: clean.slice(0, 500) }; }
+  } catch (e) {
+    return { http_status: null, answer: "request failed: " + String(e && e.message ? e.message : e) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function debugInfo(doSend) {
+  const token = process.env.TELEGRAM_BOT_TOKEN || "";
+  const chatId = String(process.env.TELEGRAM_CHAT_ID || DEFAULT_CHAT_ID);
+  const out = {
+    node: process.version,
+    fetch: typeof fetch,
+    token_present: Boolean(token),
+    token_length: token.length,
+    chat_id: chatId,
+    getMe: null,
+    sendMessage: null,
+    send_skipped: null
+  };
+  if (typeof fetch !== "function") {
+    out.getMe = "global fetch is missing in this runtime, so nothing can be sent";
+    return out;
+  }
+  if (!token) {
+    out.getMe = "TELEGRAM_BOT_TOKEN is empty in this deployment";
+    return out;
+  }
+  out.getMe = await tgRaw("getMe", token, null);
+  if (doSend) {
+    const now = Date.now();
+    if (now - lastDebugSend < 60000) {
+      out.send_skipped = "a test send ran less than 60 seconds ago, reload after a minute";
+    } else {
+      lastDebugSend = now;
+      out.sendMessage = await tgRaw("sendMessage", token, {
+        chat_id: chatId,
+        text: "Test message from your portfolio notifier. If you can read this, the bot and the chat are working."
+      });
+    }
+  }
+  return out;
+}
 
 function quiet(res, day) {
   if (day) {
