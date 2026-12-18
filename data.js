@@ -10,7 +10,7 @@
  *   {
  *     kind:       "lab",                          // "lab" for machines and rooms, "report" for reports and engagements
  *     name:       "Kioptrix: Level 1",            // the machine, room or engagement name
- *     source:     "VulnHub",                      // TryHackMe, VulnHub, HackTheBox, CyberDefenders, Internship project, ...
+ *     source:     "Machines",                      // TryHackMe, Machines, HackTheBox, CyberDefenders, Internship project, ...
  *     difficulty: "Easy",                         // labs only: Easy, Medium, Hard, or "" to leave it out
  *     meta:       "Team of three",                // reports only: anything that should sit next to the date
  *     status:     "Solved",                       // "Solved" or "In Progress" for a lab, "Completed" or "In Progress" for a report
@@ -18,8 +18,9 @@
  *     summary:    "One or two sentences.",        // what the work actually involved
  *     tags:       ["Nmap", "Burp Suite"],         // tools and techniques, shown as chips
  *     severity:   [{level: "Critical", count: 1}],// reports only: the findings breakdown
- *     link:       "https://...",                  // optional: writeup, report or room page
- *     linkLabel:  "Writeup"                       // optional: text for that link
+ *     links:      [{label: "Writeup", url: "https://..."}], // optional: one or more links; the first is the main one
+ *     link:       "https://...",                  // optional shorthand when there is only one link
+ *     linkLabel:  "Writeup"                       // optional: text for that single link
  *   }
  *
  * Trailing commas are fine, but keep it plain JavaScript: no comments inside an entry.
@@ -61,14 +62,30 @@ window.PORTFOLIO = {
     {
       kind: "lab",
       name: "Kioptrix: Level 1",
-      source: "VulnHub",
+      source: "Machines",
       difficulty: "Easy",
       status: "Solved",
       date: "2025",
       summary: "Team capstone for DEPI against one boot2root box: arp-scan discovery, Nmap service and OS enumeration, Samba and mod_ssl exploits to shells, then a hardening pass with UFW, SSH restrictions and a verification rescan.",
       tags: ["Nmap", "arp-scan", "Searchsploit", "Samba", "mod_ssl", "Lynis", "UFW", "Linux"],
-      link: "https://github.com/alaaMelook/Vulnerability-Assessment-and-Remediation-Plan",
-      linkLabel: "Report and slides"
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/kioptrix-level-1-from-remote-code-execution-to-root-4509fb142590" },
+        { label: "Samba trans2open", url: "https://medium.com/@alaamelook101/kioptrix-level-1-samba-trans2open-remote-root-cve-2003-0201-bb6d44adbccf" },
+        { label: "Report and slides", url: "https://github.com/alaaMelook/Vulnerability-Assessment-and-Remediation-Plan" }
+      ]
+    },
+    {
+      kind: "lab",
+      name: "Metasploitable2",
+      source: "Machines",
+      difficulty: "",
+      status: "Solved",
+      date: "2026",
+      summary: "Lab against Metasploitable2 in VMware: arp-scan for host discovery, Nmap enumeration, then the backdoored vsftpd 2.3.4 through Metasploit, which opened a Meterpreter session running as root and gave access to the whole filesystem.",
+      tags: ["arp-scan", "Nmap", "vsftpd 2.3.4", "Metasploit", "Meterpreter"],
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/metasploitable2-writeup-exploiting-the-ftp-service-vsftpd-2-3-4-backdoor-9cf4055fae10" }
+      ]
     },
     {
       kind: "lab",
