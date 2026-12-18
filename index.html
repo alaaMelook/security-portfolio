@@ -336,7 +336,7 @@
     var st = {
       sid: "", mid: 0, start: Date.now(),
       scroll: 0, sections: [], filters: [], search: "", results: "",
-      entries: [], links: [], dirty: false, sends: 0
+      entries: [], links: [], dirty: false, sends: 0, left: false, sentLeft: false
     };
 
     function push(list, value, max) {
@@ -371,16 +371,20 @@
           results: st.results,
           entries: st.entries,
           links: st.links,
+          left: st.left,
           path: location.pathname
         }
       };
     }
 
-    function send(beaconOnly) {
-      if (!st.sid || !st.dirty || st.sends >= 40) return;
+    function send(beaconOnly, force) {
+      if (!st.sid || st.sends >= 40) return;
+      if (!st.dirty && !force) return;
+      if (!st.dirty && st.left === st.sentLeft) return;
       var body = JSON.stringify(snapshot());
       st.dirty = false;
       st.sends += 1;
+      st.sentLeft = st.left;
 
       if (beaconOnly && st.mid && navigator.sendBeacon) {
         try {
@@ -491,9 +495,21 @@
       setInterval(function () { bumpScroll(); if (st.dirty) send(false); }, 25000);
 
       document.addEventListener("visibilitychange", function () {
-        if (document.visibilityState === "hidden") { bumpScroll(); send(true); }
+        if (document.visibilityState === "hidden") {
+          st.left = true;
+          bumpScroll();
+          send(true, true);
+        } else {
+          st.left = false;
+          st.dirty = true;
+          send(false);
+        }
       });
-      window.addEventListener("pagehide", function () { bumpScroll(); send(true); });
+      window.addEventListener("pagehide", function () {
+        st.left = true;
+        bumpScroll();
+        send(true, true);
+      });
     }
 
     // The arrival ping. Its answer carries the signed session for the activity reports.

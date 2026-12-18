@@ -151,7 +151,10 @@ function buildActivity(act, ctx) {
   const where = [t.whereAr(ctx.headers), t.deviceAr(ctx.ua)].filter(Boolean).join(" · ");
   if (where) lines.push(where);
 
-  lines.push("قعد " + t.stayedAr(act.seconds) + " · " + t.scrollAr(act.scroll));
+  const stayed = t.stayedAr(act.seconds);
+  lines.push(act.left
+    ? "قفل الصفحة بعد " + stayed + " · " + t.scrollAr(act.scroll)
+    : "لسه موجود · قعد " + stayed + " · " + t.scrollAr(act.scroll));
 
   const sections = list(act.sections, 6).map(t.sectionAr).filter(Boolean);
   if (sections.length) lines.push("شاف: " + sections.join("، "));
