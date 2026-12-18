@@ -44,8 +44,9 @@ window.PORTFOLIO = {
       date: "2026",
       summary: "Domain and DNS intelligence without touching the target: whois, nslookup and dig, subdomain discovery through DNSDumpster and certificate transparency logs, and exposed-service lookups on Shodan. This is the room I walk students through in the reconnaissance session I teach.",
       tags: ["whois", "dig", "nslookup", "DNSDumpster", "crt.sh", "Shodan"],
-      link: "https://tryhackme.com/r/room/passiverecon",
-      linkLabel: "Room"
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/tryhackme-passive-reconnaissance-walkthrough-de03a5cd0d85" }
+      ]
     },
     {
       kind: "lab",
