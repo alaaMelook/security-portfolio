@@ -6,6 +6,7 @@
 // The bot token is read from the Vercel environment variable TELEGRAM_BOT_TOKEN.
 
 const crypto = require("crypto");
+const t = require("../lib/visit-text");
 
 const DEFAULT_CHAT_ID = "868364767";        // Lolo's own Telegram chat
 const MAX_TEXT = 1200;
@@ -30,7 +31,7 @@ module.exports = async function handler(req, res) {
     if (!token) return done(res, 204);
 
     const ua = String(req.headers["user-agent"] || "");
-    const text = buildActivity(body.act || {}, { ua: ua, country: countryOf(req.headers) });
+    const text = buildActivity(body.act || {}, { ua: ua, headers: req.headers });
     const chatId = process.env.TELEGRAM_CHAT_ID || DEFAULT_CHAT_ID;
     const mid = Number(body.mid) || 0;
 
@@ -144,59 +145,32 @@ function duration(seconds) {
   return h + "h " + (m % 60) + "m";
 }
 
-function deviceOf(ua) {
-  const os = /iPhone|iPod/.test(ua) ? "iPhone"
-    : /iPad/.test(ua) ? "iPad"
-    : /Android/.test(ua) ? "Android"
-    : /Windows/.test(ua) ? "Windows"
-    : /Macintosh|Mac OS X/.test(ua) ? "Mac"
-    : /Linux/.test(ua) ? "Linux" : "";
-  const br = /Edg\//.test(ua) ? "Edge"
-    : /OPR\/|Opera/.test(ua) ? "Opera"
-    : /Firefox\//.test(ua) ? "Firefox"
-    : /Chrome\//.test(ua) ? "Chrome"
-    : /Safari\//.test(ua) ? "Safari" : "";
-  return [br, os].filter(Boolean).join(" on ");
-}
-
-function countryOf(h) {
-  const code = String(h["x-vercel-ip-country"] || "").toUpperCase();
-  let city = "";
-  try { city = decodeURIComponent(String(h["x-vercel-ip-city"] || "")); } catch (e) { city = ""; }
-  if (city === "undefined") city = "";
-  return [city, code].filter(Boolean).join(", ");
-}
-
 function buildActivity(act, ctx) {
-  const lines = ["What the visitor did"];
+  const lines = ["الزائر ده عمل إيه"];
 
-  const who = [deviceOf(ctx.ua), ctx.country].filter(Boolean).join(" | ");
-  if (who) lines.push(who);
+  const where = [t.whereAr(ctx.headers), t.deviceAr(ctx.ua)].filter(Boolean).join(" · ");
+  if (where) lines.push(where);
 
-  const scroll = Math.max(0, Math.min(100, Math.round(Number(act.scroll) || 0)));
-  lines.push("Stayed " + duration(act.seconds) + " | scrolled " + scroll + "%");
+  lines.push("قعد " + t.stayedAr(act.seconds) + " · " + t.scrollAr(act.scroll));
 
-  const sections = list(act.sections, 6);
-  if (sections.length) lines.push("Sections seen: " + sections.join(", "));
+  const sections = list(act.sections, 6).map(t.sectionAr).filter(Boolean);
+  if (sections.length) lines.push("شاف: " + sections.join("، "));
 
-  const filters = list(act.filters, 8);
-  if (filters.length) lines.push("Filters: " + filters.join(" \u00b7 "));
+  const filters = list(act.filters, 8).map(t.filterAr).filter(Boolean);
+  if (filters.length) lines.push("فلتر: " + filters.join(" · "));
 
-  const search = text(act.search, 60);
-  const results = text(act.results, 60);
-  if (search) lines.push('Search: "' + search + '"' + (results ? " -> " + results : ""));
-  else if (results) lines.push("List: " + results);
+  const search = t.clean(act.search, 60);
+  const results = t.resultsAr(act.results);
+  if (search) lines.push('بحث عن "' + search + '"' + (results ? " · ظهرله " + results : ""));
+  else if (results) lines.push("اللي ظاهر: " + results);
 
-  const entries = list(act.entries, 8);
-  if (entries.length) lines.push("Opened entries: " + entries.join(", "));
+  const entries = list(act.entries, 8).map(t.entryAr).filter(Boolean);
+  if (entries.length) lines.push("فتح: " + entries.join("، "));
 
-  const links = list(act.links, 8);
-  if (links.length) lines.push("Links: " + links.join(", "));
+  const links = list(act.links, 8).map(t.linkAr).filter(Boolean);
+  if (links.length) lines.push("لينكات: " + links.join("، "));
 
-  const path = text(act.path, 120);
-  if (path && path !== "/") lines.push("Page: " + path);
-
-  if (lines.length <= 3) lines.push("No clicks yet - just reading.");
+  if (lines.length <= 3) lines.push("لسه بيتفرج ومضغطش على حاجة");
 
   return lines.join("\n").slice(0, MAX_TEXT);
 }

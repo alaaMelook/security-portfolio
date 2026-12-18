@@ -5,6 +5,7 @@
 // Nothing here ever breaks the page: every failure is swallowed and the response is empty.
 
 const crypto = require("crypto");
+const t = require("../lib/visit-text");
 
 const DEFAULT_CHAT_ID = "868364767";        // Lolo's own Telegram chat
 const TIME_ZONE = "Africa/Cairo";
@@ -52,7 +53,7 @@ module.exports = async function handler(req, res) {
     const text = buildMessage({
       page: cleanPath(body && body.path),
       referrer: String((body && body.referrer) || ""),
-      country: countryOf(req.headers),
+      headers: req.headers,
       ua: ua
     });
 
@@ -160,40 +161,6 @@ function cleanPath(p) {
   return s;
 }
 
-function refLabel(ref) {
-  const raw = String(ref || "").trim();
-  if (!raw) return "direct (no referrer)";
-  try {
-    const host = new URL(raw).hostname.replace(/^www\./, "");
-    return host.slice(0, 80) || "direct (no referrer)";
-  } catch (e) {
-    return raw.slice(0, 80);
-  }
-}
-
-function deviceOf(ua) {
-  const os = /iPhone|iPod/.test(ua) ? "iPhone"
-    : /iPad/.test(ua) ? "iPad"
-    : /Android/.test(ua) ? "Android"
-    : /Windows/.test(ua) ? "Windows"
-    : /Macintosh|Mac OS X/.test(ua) ? "Mac"
-    : /Linux/.test(ua) ? "Linux" : "";
-  const br = /Edg\//.test(ua) ? "Edge"
-    : /OPR\/|Opera/.test(ua) ? "Opera"
-    : /Firefox\//.test(ua) ? "Firefox"
-    : /Chrome\//.test(ua) ? "Chrome"
-    : /Safari\//.test(ua) ? "Safari" : "";
-  return [br, os].filter(Boolean).join(" on ");
-}
-
-function countryOf(h) {
-  const code = String(h["x-vercel-ip-country"] || "").toUpperCase();
-  let city = "";
-  try { city = decodeURIComponent(String(h["x-vercel-ip-city"] || "")); } catch (e) { city = ""; }
-  if (city === "undefined") city = "";
-  return [city, code].filter(Boolean).join(", ");
-}
-
 function cairoDay() {
   try {
     return new Intl.DateTimeFormat("en-CA", {
@@ -204,21 +171,17 @@ function cairoDay() {
   }
 }
 
-function cairoNow() {
-  try {
-    return new Intl.DateTimeFormat("en-GB", {
-      timeZone: TIME_ZONE, weekday: "short", day: "2-digit", month: "short",
-      hour: "2-digit", minute: "2-digit", hour12: true
-    }).format(new Date()).replace(/\b(am|pm)\b/i, function (m) { return m.toUpperCase(); }) + " (Cairo)";
-  } catch (e) {
-    return new Date().toISOString();
-  }
-}
-
 function buildMessage(info) {
-  const lines = ["New visit to your portfolio", cairoNow(), "Page: " + info.page, "From: " + refLabel(info.referrer)];
-  const where = [info.country, deviceOf(info.ua)].filter(Boolean).join(" | ");
+  const lines = ["حد فتح البورتفوليو بتاعك", t.cairoNowAr()];
+
+  const ref = t.refAr(info.referrer);
+  lines.push(ref ? "جاي من " + ref : "دخل على طول من غير لينك");
+
+  const where = [t.whereAr(info.headers), t.deviceAr(info.ua)].filter(Boolean).join(" · ");
   if (where) lines.push(where);
+
+  if (info.page && info.page !== "/") lines.push("الصفحة: " + info.page);
+
   return lines.join("\n");
 }
 
