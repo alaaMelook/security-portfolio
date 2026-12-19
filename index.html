@@ -66,8 +66,8 @@
       <span class="stat-label">Reports and engagements</span>
     </div>
     <div class="stat">
-      <span class="stat-num" id="stat-progress">0</span>
-      <span class="stat-label">In progress</span>
+      <span class="stat-num" id="stat-tech">0</span>
+      <span class="stat-label">Tools and techniques</span>
     </div>
   </section>
 
@@ -244,6 +244,7 @@
       .join('<span class="sep" aria-hidden="true">&middot;</span>');
 
     var top = '<div class="card-top">' +
+      '<span class="idx" aria-hidden="true"></span>' +
       '<span class="source">' + esc(entry.source) + "</span>" +
       '<span class="' + statusClass + '"><span class="status-dot" aria-hidden="true"></span>' + esc(entry.status) + "</span>" +
       "</div>";
@@ -286,10 +287,10 @@
   function totals() {
     var labs = entries.filter(function (e) { return (e.kind || "lab") === "lab"; }).length;
     var reports = entries.filter(function (e) { return e.kind === "report"; }).length;
-    var open = entries.filter(function (e) { return e.status === "In Progress"; }).length;
+    var tech = unique([].concat.apply([], entries.map(function (e) { return e.tags || []; }))).length;
     document.getElementById("stat-labs").textContent = labs;
     document.getElementById("stat-reports").textContent = reports;
-    document.getElementById("stat-progress").textContent = open;
+    document.getElementById("stat-tech").textContent = tech;
   }
 
   function buildPills() {
