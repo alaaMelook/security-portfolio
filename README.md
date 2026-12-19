@@ -19,7 +19,7 @@ top of that file.
 - Labs use `difficulty` (Easy, Medium, Hard). Reports use `meta` for anything that should sit next to the
   date, for example `"Team of three"`, and `severity` for the findings breakdown.
 - `status` is `Solved` or `In Progress` for a lab, `Completed` or `In Progress` for a report.
-- Entries appear in the order they are written, so put the newest first.
+- Entries appear in the order they are written, so put the strongest first.
 
 The counters, the filter pills and the section headings all follow from the data. Open `index.html` in a
 browser to check it; everything works offline.

@@ -3,7 +3,7 @@
  *
  * Everything on the page comes from this file. To add an entry, copy one block below,
  * change the values and paste it where it belongs. The page shows each section in the
- * order the entries appear here, so put the newest first.
+ * order the entries appear here, so put the strongest first.
  *
  * Shape of one entry:
  *
@@ -37,6 +37,60 @@ window.PORTFOLIO = {
     /* ---------------- machines and rooms ---------------- */
     {
       kind: "lab",
+      name: "Kioptrix: Level 1",
+      source: "Machines",
+      difficulty: "Easy",
+      status: "Solved",
+      date: "2025",
+      summary: "Team capstone for DEPI against one boot2root box: arp-scan discovery, Nmap service and OS enumeration, Samba and mod_ssl exploits to shells, then a hardening pass with UFW, SSH restrictions and a verification rescan.",
+      tags: ["Nmap", "arp-scan", "Searchsploit", "Samba", "mod_ssl", "Lynis", "UFW", "Linux"],
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/kioptrix-level-1-from-remote-code-execution-to-root-4509fb142590" },
+        { label: "Samba trans2open", url: "https://medium.com/@alaamelook101/kioptrix-level-1-samba-trans2open-remote-root-cve-2003-0201-bb6d44adbccf" },
+        { label: "Report and slides", url: "https://github.com/alaaMelook/Vulnerability-Assessment-and-Remediation-Plan" }
+      ]
+    },
+    {
+      kind: "lab",
+      name: "EternalBlue (MS17-010)",
+      source: "Machines",
+      difficulty: "",
+      status: "Solved",
+      date: "2026",
+      summary: "Running MS17-010 end to end in my own VMware lab: arp-scan and nmap find an open 445 on a Windows 7 SP1 x64 box, the EternalBlue Metasploit module opens a Meterpreter session as SYSTEM with no credentials, and the work after it is reading meterpreter's help as a map of what the session can do, from hashdump and migrate to screenshot and screenshare.",
+      tags: ["EternalBlue", "MS17-010", "SMB", "arp-scan", "Nmap", "Metasploit", "Meterpreter"],
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/eternalblue-ms17-010-from-an-open-smb-port-to-a-meterpreter-session-1ee9026147ed" }
+      ]
+    },
+    {
+      kind: "lab",
+      name: "Wazuh",
+      source: "TryHackMe",
+      difficulty: "Medium",
+      status: "Solved",
+      date: "2026",
+      summary: "Deploying a Wazuh SIEM and reading it the way a SOC analyst meets it: the manager and agent model, agents and their status, vulnerability detection against a CVE database, security events scored by rules, Sysmon on Windows and auditd on Linux for command visibility, then the API and report generation.",
+      tags: ["Wazuh", "SIEM", "vulnerability detection", "rules", "Sysmon", "auditd", "API", "reporting"],
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/tryhackme-wazuh-walkthrough-82304f54be57" }
+      ]
+    },
+    {
+      kind: "lab",
+      name: "Metasploitable2",
+      source: "Machines",
+      difficulty: "",
+      status: "Solved",
+      date: "2026",
+      summary: "Lab against Metasploitable2 in VMware: arp-scan for host discovery, Nmap enumeration, then the backdoored vsftpd 2.3.4 through Metasploit, which opened a Meterpreter session running as root and gave access to the whole filesystem.",
+      tags: ["arp-scan", "Nmap", "vsftpd 2.3.4", "Metasploit", "Meterpreter"],
+      links: [
+        { label: "Writeup", url: "https://medium.com/@alaamelook101/metasploitable2-writeup-exploiting-the-ftp-service-vsftpd-2-3-4-backdoor-9cf4055fae10" }
+      ]
+    },
+    {
+      kind: "lab",
       name: "Passive Reconnaissance",
       source: "TryHackMe",
       difficulty: "Easy",
@@ -59,60 +113,6 @@ window.PORTFOLIO = {
       tags: ["ping", "traceroute", "telnet", "netcat", "DevTools", "service probing"],
       links: [
         { label: "Writeup", url: "https://medium.com/@alaamelook101/tryhackme-active-reconnaissance-walkthrough-a8bd1ec3ef7d" }
-      ]
-    },
-    {
-      kind: "lab",
-      name: "Wazuh",
-      source: "TryHackMe",
-      difficulty: "Medium",
-      status: "Solved",
-      date: "2026",
-      summary: "Deploying a Wazuh SIEM and reading it the way a SOC analyst meets it: the manager and agent model, agents and their status, vulnerability detection against a CVE database, security events scored by rules, Sysmon on Windows and auditd on Linux for command visibility, then the API and report generation.",
-      tags: ["Wazuh", "SIEM", "vulnerability detection", "rules", "Sysmon", "auditd", "API", "reporting"],
-      links: [
-        { label: "Writeup", url: "https://medium.com/@alaamelook101/tryhackme-wazuh-walkthrough-82304f54be57" }
-      ]
-    },
-    {
-      kind: "lab",
-      name: "Kioptrix: Level 1",
-      source: "Machines",
-      difficulty: "Easy",
-      status: "Solved",
-      date: "2025",
-      summary: "Team capstone for DEPI against one boot2root box: arp-scan discovery, Nmap service and OS enumeration, Samba and mod_ssl exploits to shells, then a hardening pass with UFW, SSH restrictions and a verification rescan.",
-      tags: ["Nmap", "arp-scan", "Searchsploit", "Samba", "mod_ssl", "Lynis", "UFW", "Linux"],
-      links: [
-        { label: "Writeup", url: "https://medium.com/@alaamelook101/kioptrix-level-1-from-remote-code-execution-to-root-4509fb142590" },
-        { label: "Samba trans2open", url: "https://medium.com/@alaamelook101/kioptrix-level-1-samba-trans2open-remote-root-cve-2003-0201-bb6d44adbccf" },
-        { label: "Report and slides", url: "https://github.com/alaaMelook/Vulnerability-Assessment-and-Remediation-Plan" }
-      ]
-    },
-    {
-      kind: "lab",
-      name: "Metasploitable2",
-      source: "Machines",
-      difficulty: "",
-      status: "Solved",
-      date: "2026",
-      summary: "Lab against Metasploitable2 in VMware: arp-scan for host discovery, Nmap enumeration, then the backdoored vsftpd 2.3.4 through Metasploit, which opened a Meterpreter session running as root and gave access to the whole filesystem.",
-      tags: ["arp-scan", "Nmap", "vsftpd 2.3.4", "Metasploit", "Meterpreter"],
-      links: [
-        { label: "Writeup", url: "https://medium.com/@alaamelook101/metasploitable2-writeup-exploiting-the-ftp-service-vsftpd-2-3-4-backdoor-9cf4055fae10" }
-      ]
-    },
-    {
-      kind: "lab",
-      name: "EternalBlue (MS17-010)",
-      source: "Machines",
-      difficulty: "",
-      status: "Solved",
-      date: "2026",
-      summary: "Running MS17-010 end to end in my own VMware lab: arp-scan and nmap find an open 445 on a Windows 7 SP1 x64 box, the EternalBlue Metasploit module opens a Meterpreter session as SYSTEM with no credentials, and the work after it is reading meterpreter's help as a map of what the session can do, from hashdump and migrate to screenshot and screenshare.",
-      tags: ["EternalBlue", "MS17-010", "SMB", "arp-scan", "Nmap", "Metasploit", "Meterpreter"],
-      links: [
-        { label: "Writeup", url: "https://medium.com/@alaamelook101/eternalblue-ms17-010-from-an-open-smb-port-to-a-meterpreter-session-1ee9026147ed" }
       ]
     },
     {
