@@ -224,6 +224,24 @@
       "</div>";
   }
 
+  var MARKS = {
+    "TryHackMe": "THM",
+    "Machines": "BOX",
+    "CyberDefenders": "CD",
+    "Internship project": "PT"
+  };
+
+  function firstSentence(text) {
+    var s = String(text == null ? "" : text).trim();
+    var m = s.match(/^[\s\S]*?[.!?](?=\s|$)/);
+    return m ? m[0] : s;
+  }
+
+  function markOf(source) {
+    if (MARKS[source]) return MARKS[source];
+    return String(source || "Lab").replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "LAB";
+  }
+
   function card(entry) {
     var isReport = entry.kind === "report";
     var solved = entry.status === "Solved" || entry.status === "Completed";
@@ -240,30 +258,34 @@
             "</a>";
         }).join("") + "</div>"
       : "";
-    var meta = [entry.difficulty, entry.meta, entry.date].filter(Boolean).map(esc)
-      .join('<span class="sep" aria-hidden="true">&middot;</span>');
 
-    var top = '<div class="card-top">' +
-      '<span class="idx" aria-hidden="true"></span>' +
-      '<span class="source">' + esc(entry.source) + "</span>" +
+    var byline = '<p class="byline">' +
+      '<span class="avatar" aria-hidden="true">AM</span>' +
+      '<span class="byline-name">Alaamelook</span>' +
+      '<span class="sep" aria-hidden="true">&middot;</span>' +
+      (entry.date ? '<span class="byline-date">' + esc(entry.date) + "</span>" : "") +
       '<span class="' + statusClass + '"><span class="status-dot" aria-hidden="true"></span>' + esc(entry.status) + "</span>" +
+      "</p>";
+
+    var title = items.length
+      ? '<h3 class="card-title"><a href="' + esc(items[0].url) + '" target="_blank" rel="noopener noreferrer">' + esc(entry.name) + "</a></h3>"
+      : '<h3 class="card-title">' + esc(entry.name) + "</h3>";
+
+    var main = '<div class="card-main">' + byline + title +
+      '<p class="card-sub">' + esc(firstSentence(entry.summary)) + "</p>" +
+      (isReport ? reportSide(entry) : "") +
+      '<div class="row-foot">' +
+        (tags ? '<ul class="tags">' + tags + "</ul>" : "") +
+        link +
+      "</div>" +
       "</div>";
 
-    var main = '<div class="card-main">' +
-      '<h3 class="card-title">' + esc(entry.name) + "</h3>" +
-      (meta ? '<p class="card-meta">' + meta + "</p>" : "") +
-      '<p class="card-summary">' + esc(entry.summary) + "</p>" +
-      (tags ? '<ul class="tags">' + tags + "</ul>" : "") +
-      link +
+    var thumb = '<div class="thumb" aria-hidden="true">' +
+      '<span class="thumb-code">' + esc(markOf(entry.source)) + "</span>" +
+      '<span class="thumb-name">' + esc(entry.source) + "</span>" +
       "</div>";
 
-    if (isReport) {
-      return '<article class="card card--report">' + top +
-        '<div class="report-body">' + main + reportSide(entry) + "</div>" +
-        "</article>";
-    }
-
-    return '<article class="card">' + top + main + "</article>";
+    return '<article class="card' + (isReport ? " card--report" : "") + '">' + main + thumb + "</article>";
   }
 
   function render() {
